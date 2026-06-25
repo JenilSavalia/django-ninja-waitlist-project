@@ -1,0 +1,27 @@
+scripts:
+  server:
+    - cd src && python manage.py runserver 8001
+
+  makemigrations:
+    - cd src && python manage.py makemigrations
+
+  migrate:
+    - cd src && python manage.py migrate
+
+  shell:
+    - cd src && python manage.py shell
+
+  curl_auth: |
+    powershell -Command "$body = @{ username='admin'; password='123' } | ConvertTo-Json; Invoke-RestMethod -Uri 'http://127.0.0.1:8001/api/token/pair' -Method Post -ContentType 'application/json' -Body $body | ConvertTo-Json -Depth 10"
+
+  curl_protect: |
+    curl.exe -X GET -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgyMTk3NjI0LCJpYXQiOjE3ODIxOTczMjQsImp0aSI6ImVhMmE4Mjg5ZDBmODQyOGQ5ZmJjMzM3NTRjMWZhY2E0IiwidXNlcl9pZCI6MX0.Iv1DbA8DrprRwGqlaU1AAepCu7XhPNZCRFwGTb3WDFs" http://127.0.0.1:8001/api/me
+
+  get_waitlist: |
+    powershell -Command "Invoke-RestMethod -Uri 'http://127.0.0.1:8001/api/waitlists/' -Method Get -ContentType 'application/json' -Headers @{ Authorization='Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgyMzc1OTUwLCJpYXQiOjE3ODIzNzIzNTAsImp0aSI6ImYwYzdlMTBjOTI5MTQ5NDM4ZmIxY2U4ZTk3YzQ5MzdmIiwidXNlcl9pZCI6MX0.8kjlP617ri9st4HU8lv-sBrH_stALE2W0hSm0_3Ugxs' } | ConvertTo-Json -Depth 10"
+
+  add_waitlist: |
+    powershell -Command "$body = @{ email='tests5555@gmmail.com' } | ConvertTo-Json; Invoke-RestMethod -Uri 'http://127.0.0.1:8001/api/waitlists/' -Method Post -ContentType 'application/json' -Body $body | ConvertTo-Json -Depth 10"
+
+  add_waitlist_auth: |
+    powershell -Command "$body = @{ email='tests5555555@gmmail.com' } | ConvertTo-Json; $headers = @{ Authorization='Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgyMzc1OTUwLCJpYXQiOjE3ODIzNzIzNTAsImp0aSI6ImYwYzdlMTBjOTI5MTQ5NDM4ZmIxY2U4ZTk3YzQ5MzdmIiwidXNlcl9pZCI6MX0.8kjlP617ri9st4HU8lv-sBrH_stALE2W0hSm0_3Ugxs' }; Invoke-RestMethod -Uri 'http://127.0.0.1:8001/api/waitlists/' -Method Post -ContentType 'application/json' -Headers $headers -Body $body | ConvertTo-Json -Depth 10"
